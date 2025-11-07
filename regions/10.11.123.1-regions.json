@@ -1,0 +1,52 @@
+{
+  "region_infos": {
+    "1000": {
+      "raft_apply_state": {
+        "applied_index": 1344819753,
+        "commit_index": 1344819753,
+        "commit_term": 36014,
+        "truncated_state": {
+          "index": 1344819699,
+          "term": 36014
+        }
+      },
+      "raft_local_state": {
+        "hard_state": {
+          "commit": 1344819753,
+          "term": 36014,
+          "vote": 10001
+        },
+        "last_index": 1344819754
+      },
+      "region_id": 1000,
+      "region_local_state": {
+        "region": {
+          "end_key": "7480000000000000FF4B5F698000000000FF0000010383000082FF88C2E86903850000FFEAA63F9C19000000FC",
+          "id": 1000,
+          "peers": [
+            {
+              "id": 10001,
+              "role": "Voter",
+              "store_id": 1
+            },
+            {
+              "id": 10002,
+              "role": "Voter",
+              "store_id": 2
+            },
+            {
+              "id": 10003,
+              "role": "Voter",
+              "store_id": 3
+            }
+          ],
+          "region_epoch": {
+            "conf_ver": 275287,
+            "version": 121668
+          },
+          "start_key": "7480000000000000FF495F7285E90B260FFFE6B8E10000000000FA"
+        }
+      }
+    }
+  }
+}

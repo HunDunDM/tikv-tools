@@ -1,0 +1,75 @@
+{
+  "region_infos": {
+    "1000": {
+      "raft_apply_state": null,
+      "raft_local_state": null,
+      "region_id": 1000,
+      "region_local_state": {
+        "region": {
+          "end_key": "7480000000000000FF4B5F698000000000FF0000010383000082FF88C2E86903850000FFEAA63F9C19000000FC",
+          "id": 1000,
+          "peers": [
+            {
+              "id": 10004,
+              "role": "Voter",
+              "store_id": 1
+            },
+            {
+              "id": 10005,
+              "role": "Voter",
+              "store_id": 4
+            },
+            {
+              "id": 10006,
+              "role": "Voter",
+              "store_id": 2
+            }
+          ],
+          "region_epoch": {
+            "conf_ver": 275245,
+            "version": 121239
+          },
+          "start_key": "7480000000000000FF495F7285E907CAEEFFDE678C0000000000FA"
+        }
+      }
+    },
+    "3000": {
+      "raft_apply_state": {
+        "applied_index": 1344804661,
+        "commit_index": 1344804661,
+        "commit_term": 36014,
+        "truncated_state": {
+          "index": 1344804608,
+          "term": 36014
+        }
+      },
+      "raft_local_state": {
+        "hard_state": {
+          "commit": 1344804661,
+          "term": 36014,
+          "vote": 30001
+        },
+        "last_index": 1344804661
+      },
+      "region_id": 3000,
+      "region_local_state": {
+        "region": {
+          "end_key": "7480000000000000FF495F7285E90B260FFFE6B8E10000000000FA",
+          "id": 3000,
+          "peers": [
+            {
+              "id": 30001,
+              "role": "Voter",
+              "store_id": 4
+            }
+          ],
+          "region_epoch": {
+            "conf_ver": 275287,
+            "version": 121668
+          },
+          "start_key": ""
+        }
+      }
+    }
+  }
+}

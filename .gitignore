@@ -1,0 +1,6 @@
+/.idea
+/target
+/cache
+/all_shell_*.sh
+/error_regions.json
+/operate.txt
