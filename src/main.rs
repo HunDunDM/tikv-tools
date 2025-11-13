@@ -60,7 +60,7 @@ fn read_regions() -> HashMap<u64, Region> {
 
         // 读取 json 文件
         println!(
-            "开始读取 Regions    store_id: {} address: {}",
+            "开始读取 Regions    store_id: {}    address: {}",
             store_id, addr
         );
         let mut f = fs::File::open(&path).unwrap();
