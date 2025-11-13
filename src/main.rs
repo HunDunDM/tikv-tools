@@ -135,7 +135,7 @@ fn read_regions() -> HashMap<u64, Region> {
     regions
 }
 
-fn sort_regions(regions: HashMap<u64, Region>) -> Vec<Region> {
+fn sort_regions() -> Vec<Region> {
     // 如果已经缓存，则直接读取
     let path = "./cache/regions_sort.bin";
     if fs::exists(path).unwrap() {
@@ -148,6 +148,10 @@ fn sort_regions(regions: HashMap<u64, Region>) -> Vec<Region> {
         println!("已加载 Regions 排序文件");
         return result;
     }
+
+    // 从 Store 收集信息中加载 regions 信息
+    let regions = read_regions();
+    println!("共加载 {} 个 Region", regions.len());
 
     println!("开始对 Region Peer 进行挑选");
     let mut count = 0;
@@ -288,7 +292,7 @@ fn check_sorted_vec_eq(a: &Vec<u64>, b: &Vec<u64>) -> bool {
 }
 
 fn gen_shell(error_regions: &Vec<Region>) {
-    println!("开始生产自动修复方案");
+    println!("开始生成自动修复方案");
 
     let store_id_to_address: HashMap<u64, &str> = HashMap::from(STORE_ID_TO_ADDRESS);
 
@@ -397,15 +401,14 @@ fn gen_shell(error_regions: &Vec<Region>) {
         .unwrap();
         writeln!(shell_f).unwrap();
     }
+    println!("完成生成自动修复方案");
 }
 
 fn main() {
     if !fs::exists("./cache").unwrap() {
         fs::create_dir("./cache").unwrap();
     }
-    let regions_tidy = read_regions();
-    println!("共加载 {} 个 Region", regions_tidy.len());
-    let regions = sort_regions(regions_tidy);
+    let regions = sort_regions();
     let error_regions = analyze(regions);
     gen_shell(&error_regions);
 }
